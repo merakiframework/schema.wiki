@@ -1,0 +1,1 @@
+This library provides a flexible, UI-agnostic solution for defining, validating, and serializing form schemas that can be used across multiple rendering environments and formats. This project is similar to [JSON Forms](https://jsonforms.io) but has been tailored more to backend libraries
