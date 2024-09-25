@@ -61,3 +61,32 @@ An example of a rule:
         }
     ]
 ```
+
+## Fields
+
+The "fields" property is an object with each property:value pair corresponding to a field_name:field_definition pair.
+
+```json
+"fields": {
+  "field_name": {
+    "type": "text"
+  }
+}
+```
+
+Field names must use snake case and only allow letters, numbers, and underscores. Furthermore, the field name must start with a letter. Field Names are case-insensitive, so, field_name is equal to FIELD_name.
+
+A field definition is an object and MUST contain a "type" property with its value a string which will define the type of data the field expects to see.
+
+### The `text` field type
+
+**Overview**
+
+The `text` field type is used for any textual data and is commonly referred to as "strings" in most programming languages. By default a text field does not support newline characters.
+
+**Options**
+
+| name | value type | default value | description |
+| --- | --- | --- | --- |
+| multiline | boolean | false | Allow the text field to accept newline characters. |
+| required | boolean | false | The field must be present when submitting the data. |
