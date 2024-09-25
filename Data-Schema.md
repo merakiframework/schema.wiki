@@ -62,15 +62,24 @@ An example of a rule:
     ]
 ```
 
-## Fields
+## Top-Level Properties
 
-The "fields" property is an object with each property:value pair corresponding to a field_name:field_definition pair.
+### `fields` _object_ [required]
+
+The `fields` property defines the input fields for the form or data structure. Each field can have various attributes that specify its type, validation rules, default values, and other relevant information.
 
 ```json
 "fields": {
-  "field_name": {
-    "type": "text"
-  }
+    "name": {
+        "type": "text",
+        "required": true,
+        "min": 1,
+        "max": 128
+    },
+    "email": {
+        "type": "email_address",
+        "required": true
+    }
 }
 ```
 
@@ -78,7 +87,7 @@ Field names must use snake case and only allow letters, numbers, and underscores
 
 A field definition is an object and MUST contain a "type" property with its value a string which will define the type of data the field expects to see.
 
-### The `text` field type
+#### The `text` field type
 
 **Overview**
 
@@ -90,3 +99,54 @@ The `text` field type is used for any textual data and is commonly referred to a
 | --- | --- | --- | --- |
 | multiline | boolean | false | Allow the text field to accept newline characters. |
 | required | boolean | false | The field must be present when submitting the data. |
+
+### `rules` _object[] | string[] | (object|string)[]_ [optional]
+
+### `conditions` object [optional]
+
+The `conditions` property allows for the definition of reusable `when` clauses that can then be referenced within rules. This provides a more organized and maintainable way to manage complex validation scenarios.
+
+```json
+"conditions": {
+    "contact_method_is_email": {
+        "when": {
+            "all": [
+                {
+                    "target": "#/contact_method/value",
+                    "operator": "equals",
+                    "expected": "email"
+                }
+            ]
+        }
+    },
+    "contact_method_equals_email": {
+        "target": "#/contact_method/value",
+        "operator": "equals",
+        "expected": "email"
+    },
+}
+```
+
+You would then use it like so:
+
+```json
+"rules": [
+  {
+    "when": "contact_method_is_email"
+  }
+]
+```
+
+or like this:
+
+```json
+"rules": [
+  {
+    "all": [
+      "contact_method_equals_email"
+    ]
+  }
+]
+```
+
+### `outcomes` object[]
